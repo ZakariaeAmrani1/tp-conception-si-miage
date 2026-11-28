@@ -27,3 +27,5 @@ dot -Tpng docs/diagrams/sequence_trace_graph.dot -o docs/diagrams/sequence_trace
 dot -Tpng docs/conception/classes_it1.dot -o docs/conception/classes_it1.png
 
 dot -Tpng docs/conception/paquetages_it1.dot -o docs/conception/paquetages_it1.png
+
+dot -Tpng docs/conception/objets_it1.dot -o docs/conception/objets_it1.png

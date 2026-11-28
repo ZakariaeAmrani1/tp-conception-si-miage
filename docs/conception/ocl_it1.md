@@ -75,7 +75,7 @@ context Offre::selectionnerDiplome(nom : String)
 
     post diplomeSelectionne:
         let d : Diplome = self.diplomes->any(x | x.nom = nom) in
-            self.selection = d and self.anneeSelectionnee = 1
+            self.diplomeSelectionne = d and self.anneeSelectionnee = 1
 
     post diplomesInchanges:
         self.diplomes = self.diplomes@pre

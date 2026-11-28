@@ -1,0 +1,70 @@
+
+digraph objets_it1 {
+  rankdir=TB;
+  node [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowhead=none];
+
+  offre [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>offre : Offre</U></TD></TR>
+      <TR><TD ALIGN="LEFT">anneeSelectionnee = 1</TD></TR>
+    </TABLE>>];
+
+  licenceInfo [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>licenceInfo : Diplome</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "LicenceInfo"</TD></TR>
+      <TR><TD ALIGN="LEFT">nbEtudiantsMax = 120</TD></TR>
+      <TR><TD ALIGN="LEFT">/nbAnnees = 3</TD></TR>
+      <TR><TD ALIGN="LEFT">/nbEcts = 180</TD></TR>
+    </TABLE>>];
+
+  masterBio [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>masterBio : Diplome</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "MasterBio"</TD></TR>
+      <TR><TD ALIGN="LEFT">nbEtudiantsMax = 40</TD></TR>
+      <TR><TD ALIGN="LEFT">/nbAnnees = 2</TD></TR>
+      <TR><TD ALIGN="LEFT">/nbEcts = 120</TD></TR>
+    </TABLE>>];
+
+  licencePro [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>licencePro : TypeDiplome</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "LicencePro"</TD></TR>
+      <TR><TD ALIGN="LEFT">nbAnnees = 1</TD></TR>
+    </TABLE>>];
+
+  licence [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>licence : TypeDiplome</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "Licence"</TD></TR>
+      <TR><TD ALIGN="LEFT">nbAnnees = 3</TD></TR>
+    </TABLE>>];
+
+  but [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>but : TypeDiplome</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "BUT"</TD></TR>
+      <TR><TD ALIGN="LEFT">nbAnnees = 3</TD></TR>
+    </TABLE>>];
+
+  master [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
+      <TR><TD BORDER="1" SIDES="B"><U>master : TypeDiplome</U></TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "Master"</TD></TR>
+      <TR><TD ALIGN="LEFT">nbAnnees = 2</TD></TR>
+    </TABLE>>];
+
+  offre -> licenceInfo [label="diplomes"];
+  offre -> masterBio   [label="diplomes"];
+  offre -> licenceInfo [label="selection", style=bold];
+
+  offre -> licencePro [label="types"];
+  offre -> licence    [label="types"];
+  offre -> but        [label="types"];
+  offre -> master     [label="types"];
+
+  licenceInfo -> licence [label="type"];
+  masterBio   -> master  [label="type"];
+}

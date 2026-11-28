@@ -1,15 +1,22 @@
-digraph paquetages_biblio {
+digraph paquetages_it1 {
   rankdir=TB;
   node [shape=tab, fontname="Helvetica", fontsize=11, style=filled, fillcolor="#f4f4f4"];
   edge [fontname="Helvetica", fontsize=9, style=dashed, arrowhead=open];
 
-  ihm          [label="ihm\n(menus, saisie)"];
-  services     [label="services\n(emprunter, rendre)"];
-  domaine      [label="domaine\n(Livre, Membre, Auteur)"];
-  persistance  [label="persistance\n(lecture, écriture)"];
+  main         [label="main\nlit le clavier ou un fichier,\nboucle de commandes"];
+  interpreteur [label="interpreteur\ndécoupe une ligne,\nchoisit la commande"];
+  commandes    [label="commandes\nune fonction par commande\n(CREATE DEGREE, SELECT ...)"];
+  validation   [label="validation\ncontrôles communs : entiers,\nnoms, mots réservés"];
+  modele       [label="modele\nOffre, Diplome, TypeDiplome"];
 
-  ihm -> services      [label="«use»"];
-  services -> domaine  [label="«use»"];
-  services -> persistance [label="«use»"];
-  persistance -> domaine  [label="«use»"];
+  main -> interpreteur [label="«import»"];
+  main -> modele       [label="«import»"];
+
+  interpreteur -> commandes [label="«import»"];
+
+  commandes -> validation [label="«import»"];
+  commandes -> modele     [label="«import»"];
+
+  validation -> modele [label="«import»"];
+
 }
