@@ -4,7 +4,7 @@ digraph classes_it1 {
   node [shape=record, fontname="Helvetica", fontsize=10];
   edge [fontname="Helvetica", fontsize=9];
 
-  Offre [label="{Offre|- anneeSelectionnee : Integer\l- diplomeSelectionne : Diplome\l|+ creerDiplome(nom : String, typeNom : String, nbEtudiantsMax : Integer)\l+ selectionnerDiplome(nom : String)\l+ selectionnerAnnee(annee : Integer)\l+ trouverDiplome(nom : String) : Diplome\l}"];
+  Offre [label="{Offre|- anneeSelectionnee : Integer\l- diplomeSelectionne : Diplome\l|+ creerDiplome(nom : String, type_nom : String, nbEtudiantsMax : Integer) : Diplome\l+ selectionnerDiplome(nom : String) : Diplome\l+ selectionnerAnnee(annee : Integer)\l+ trouverDiplome(nom : String) : Diplome\l+ ajouterTypeDiplome(nom : String, nbAnnees : Integer) : TypeDiplome\l+ trouverTypeDiplome(nom : String) : TypeDiplome\l}"];
 
   Diplome [label="{Diplome|- nom : String\l- type: TypeDiplome\l- nbEtudiantsMax : Integer\l- /nbAnnees : Integer\l- /nbEcts : Integer\l}"];
 

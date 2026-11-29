@@ -29,6 +29,7 @@ Voir NF-09. Exemple utilisé dans les critères : l'UE `Python` (15 ECTS, 10 CM,
 - `CREATE DEGREE LicenceInfo Licence 120` : `OK`, 3 années, 180 ECTS.
 - Type inconnu, effectif ≤ 0 ou nom déjà pris : refusé.
 - Le diplôme créé devient le diplôme sélectionné, année 1.
+- `DISPLAY TYPES` : affiche les 4 types de diplôme disponibles (`LicencePro`, `Licence`, `BUT`, `Master`), leurs années et leurs ECTS.
 
 **US-04 Sélectionner un diplôme et une année** · EX-02 à EX-04 · V1 · 1 j · faible
 

@@ -45,7 +45,10 @@ def check_name(offre, name):
     if not name:
         raise CommandError("le nom ne peut pas être vide")
 
-    if name in RESERVED_WORDS:
+    if any(c.isspace() for c in name):
+        raise CommandError("le nom doit être un seul mot")
+
+    if name.upper() in RESERVED_WORDS:
         raise CommandError("le nom est réservé")
 
     if offre.trouverDiplome(name) is not None:

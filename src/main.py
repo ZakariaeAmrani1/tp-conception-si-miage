@@ -1,66 +1,75 @@
-import interpreteur
-from modele import offre
+"""Point d'entrée du programme : mode interactif (REPL) et mode fichier."""
 
-offre = offre()
-while True:
-    print('--- Menu ---')
-    print('1. Créer un diplôme')
-    print('2. Sélectionner un diplôme')
-    print('3. Sélectionner une année')
-    print('4. Créer un type de diplôme')
-    print('5. Afficher les diplômes')
-    print('6. Afficher le diplôme sélectionné')
-    print('7. Afficher l\'année sélectionnée')
-    print('8. Afficher les types de diplôme')
-    print('9. Afficher l\'offre complète')
-    print('0. Quitter')
-    choice = input('Choisissez une option : ')
-    if choice == '0':
-        break
-    elif choice == '1':
-        command = input('Entrez la commande CREATE DEGREE : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '2':
-        command = input('Entrez la commande SELECT DEGREE : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '3':
-        command = input('Entrez la commande SELECT YEAR : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '4':
-        command = input('Entrez la commande CREATE TYPE : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '5':
-        command = input('Entrez la commande DISPLAY DEGREES : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '6':
-        command = input('Entrez la commande DISPLAY SELECTED DEGREE : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '7':
-        command = input('Entrez la commande DISPLAY SELECTED YEAR : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '8':
-        command = input('Entrez la commande DISPLAY TYPES : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
-    elif choice == '9':
-        command = input('Entrez la commande DISPLAY OFFER : ')
-        tokens = interpreteur.split_line(command)
-        result = interpreteur.execute(offre, tokens)
-        print(result)
+import sys
+
+from src.interpreteur import execute, split_line
+from src.modele import Offre
 
 
+def _is_exit(mots):
+    return len(mots) == 1 and mots[0].upper() == "EXIT"
+
+
+def run_repl(offre):
+    """Boucle interactive de lecture et d'exécution des commandes."""
+    print("Tapez une commande (tapez 'help' pour voir les commandes, 'EXIT' pour quitter).")
+    while True:
+        try:
+            ligne = input("> ")
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+
+        mots = split_line(ligne)
+        if not mots:
+            continue
+        if _is_exit(mots):
+            break
+
+        resultat = execute(offre, mots)
+        if resultat is not None:
+            print(resultat)
+
+
+def run_file(offre, filepath):
+    """Exécute les commandes contenues dans un fichier texte ligne par ligne."""
+    try:
+        with open(filepath, "r", encoding="utf-8") as fichier:
+            lignes = fichier.readlines()
+    except OSError:
+        print("ERREUR : fichier introuvable")
+        return 1
+
+    for num, ligne in enumerate(lignes, start=1):
+        mots = split_line(ligne)
+        if not mots:
+            continue
+        if _is_exit(mots):
+            break
+
+        resultat = execute(offre, mots)
+        if resultat is None:
+            continue
+        if resultat.startswith("ERREUR : "):
+            detail = resultat[len("ERREUR : "):]
+            print(f"ERREUR : ligne {num} : {detail}")
+        else:
+            print(resultat)
+
+    return 0
+
+
+def main(argv=None):
+    """Point d'entrée principal."""
+    args = sys.argv[1:] if argv is None else argv
+    offre = Offre()
+
+    if args:
+        return run_file(offre, args[0])
+
+    run_repl(offre)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

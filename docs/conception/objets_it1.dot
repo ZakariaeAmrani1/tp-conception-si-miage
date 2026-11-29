@@ -31,14 +31,14 @@ digraph objets_it1 {
   licencePro [label=<
     <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
       <TR><TD BORDER="1" SIDES="B"><U>licencePro : TypeDiplome</U></TD></TR>
-      <TR><TD ALIGN="LEFT">nom = "LicencePro"</TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "LICENCEPRO"</TD></TR>
       <TR><TD ALIGN="LEFT">nbAnnees = 1</TD></TR>
     </TABLE>>];
 
   licence [label=<
     <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
       <TR><TD BORDER="1" SIDES="B"><U>licence : TypeDiplome</U></TD></TR>
-      <TR><TD ALIGN="LEFT">nom = "Licence"</TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "LICENCE"</TD></TR>
       <TR><TD ALIGN="LEFT">nbAnnees = 3</TD></TR>
     </TABLE>>];
 
@@ -52,7 +52,7 @@ digraph objets_it1 {
   master [label=<
     <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">
       <TR><TD BORDER="1" SIDES="B"><U>master : TypeDiplome</U></TD></TR>
-      <TR><TD ALIGN="LEFT">nom = "Master"</TD></TR>
+      <TR><TD ALIGN="LEFT">nom = "MASTER"</TD></TR>
       <TR><TD ALIGN="LEFT">nbAnnees = 2</TD></TR>
     </TABLE>>];
 

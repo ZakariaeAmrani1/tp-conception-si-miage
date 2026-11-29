@@ -2,12 +2,16 @@
 
 ## 1. Historique
 
-| Date                 | Étape                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| 2 novembre 2026      | Lancement du TP en séance à distance avec le prof                                            |
-| jusqu'au 22 novembre | Phases 0 et 1 : mise en place (repo, Python, flake8, Graphviz), exigences, stories, planning |
-| 23 novembre          | Début de l'itération 1                                                                       |
-| 22 janvier 2027      | Livraison (Moodle, avant 18 h pour garder de la marge, limite 23 h)                          |
+| Date                 | Étape                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 2 novembre 2026      | Lancement du TP en séance à distance avec le prof                                                                        |
+| jusqu'au 22 novembre | Phases 0 et 1 : mise en place (repo, Python, flake8, Graphviz), exigences, stories, planning, décisions D-01 à D-15      |
+| 23 novembre 2026     | Début de l'itération 1 : conception UML/OCL (`docs/conception/`) et outillage (`TI-02`)                                  |
+| 25 novembre 2026     | Implémentation du modèle (`Offre`, `Diplome`, `TypeDiplome` avec 4 types par défaut) et des validations (`US-02`)        |
+| 27 novembre 2026     | Implémentation des commandes (`CREATE DEGREE`, `SELECT DEGREE`, `SELECT YEAR`) et de l'interpréteur (`US-01` à `US-04`)  |
+| 28 novembre 2026     | Validation client (`D-16` à `D-18`) : types en majuscules, `DISPLAY TYPES`, `HELP`, gestion unifiée via `CommandError`   |
+| 29 novembre 2026     | Fin de l'itération 1 : REPL/mode fichier (`main.py`), 28 tests unitaires verts, `flake8` propre, `README.md` à jour      |
+| 22 janvier 2027      | Livraison (Moodle, avant 18 h pour garder de la marge, limite 23 h)                                                      |
 
 ## 2. Estimation et vélocité
 
@@ -76,13 +80,13 @@ Tout le projet tient donc si la vélocité réelle est d'au moins 0,91. Si elle 
 
 ## 6. Points de pilotage
 
-| Date  | Point                                                                            |
-| ----- | -------------------------------------------------------------------------------- |
-| 04/12 | Bilan itération 1 : vélocité mesurée, ajustement de la capacité de l'itération 2 |
-| 18/12 | Bilan itération 2 et étiquette Git avant la pause                                |
-| 15/01 | Bilan itération 3 : on fixe le périmètre final                                   |
-| 20/01 | Gel du code : plus de nouvelle fonctionnalité, tests et rapport                  |
-| 22/01 | Dépôt du PDF et du zip sur Moodle                                                |
+| Date       | Point                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| 29/11/2026 | Bilan itération 1 (clôturée en avance) : vélocité mesurée à 0,90 (6,3 j / 7,0 pj), 28 tests verts |
+| 18/12/2026 | Bilan itération 2 et étiquette Git avant la pause                                                 |
+| 15/01/2027 | Bilan itération 3 : on fixe le périmètre final                                                    |
+| 20/01/2027 | Gel du code : plus de nouvelle fonctionnalité, tests et rapport                                   |
+| 22/01/2027 | Dépôt du PDF et du zip sur Moodle                                                                 |
 
 ## 7. Risques
 

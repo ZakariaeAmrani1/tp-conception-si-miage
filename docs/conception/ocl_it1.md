@@ -45,7 +45,7 @@ context Offre::creerDiplome(nom : String, typeNom : String, nbEtudiantsMax : Int
         self.diplomes->forAll(d | d.nom <> nom)
 
     pre typeExiste:
-        self.types->exists(t | t.nom = typeNom)
+        self.types->exists(t | t.nom = typeNom.toUpper())
 
     pre effectifPositif:
         nbEtudiantsMax > 0
@@ -57,7 +57,7 @@ context Offre::creerDiplome(nom : String, typeNom : String, nbEtudiantsMax : Int
         let nouveau : Diplome = self.diplomes->any(x | x.nom = nom) in
             nouveau.oclIsNew()
             and nouveau.nbEtudiantsMax = nbEtudiantsMax
-            and nouveau.type.nom = typeNom
+            and nouveau.type.nom = typeNom.toUpper()
             and self.selection = nouveau
             and self.anneeSelectionnee = 1
 

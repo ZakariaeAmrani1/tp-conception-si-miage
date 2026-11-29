@@ -24,10 +24,10 @@ Statuts : À faire, En cours, Terminée (critères d'acceptation passés, tests 
 
 | Exigence                        | Story        | Itération                      | Module             | Tests                       | Statut  |
 | ------------------------------- | ------------ | ------------------------------ | ------------------ | --------------------------- | ------- |
-| EX-01 Créer un diplôme          | US-03        | 1                              | commandes, modele  | test_commandes, test_modele | À faire |
-| EX-02 Sélectionner un diplôme   | US-04        | 1                              | commandes, modele  | test_commandes              | À faire |
-| EX-03 Sélectionner une année    | US-04        | 1                              | commandes, modele  | test_commandes              | À faire |
-| EX-04 Sélection par défaut      | US-04        | 1                              | modele             | test_modele                 | À faire |
+| EX-01 Créer un diplôme          | US-03        | 1                              | commandes, modele  | test_commandes, test_modele | Terminée |
+| EX-02 Sélectionner un diplôme   | US-04        | 1                              | commandes, modele  | test_commandes              | Terminée |
+| EX-03 Sélectionner une année    | US-04        | 1                              | commandes, modele  | test_commandes              | Terminée |
+| EX-04 Sélection par défaut      | US-04        | 1                              | modele             | test_modele                 | Terminée |
 | EX-05 Modifier un diplôme       | US-14        | optionnelle                    | commandes          | test_commandes              | À faire |
 | EX-06 Créer une UE              | US-05        | 2                              | commandes, modele  | test_commandes, test_modele | À faire |
 | EX-07 Modifier une UE           | US-15        | optionnelle                    | commandes          | test_commandes              | À faire |
@@ -41,10 +41,10 @@ Statuts : À faire, En cours, Terminée (critères d'acceptation passés, tests 
 | EX-15 Afficher en texte         | US-13        | 3                              | affichage          | test_affichage              | À faire |
 | EX-16 Tracer en PNG             | US-18        | optionnelle                    | graphviz_export    | test_graphviz_export        | À faire |
 | EX-17 Sauvegarder et charger    | US-08, US-09 | 2 (US-08), optionnelle (US-09) | persistance        | test_persistance            | À faire |
-| EX-18 Lire au clavier (REPL)    | US-01        | 1                              | main               | test_main                   | À faire |
-| EX-19 Lire un fichier           | US-01        | 1                              | main               | test_main                   | À faire |
-| EX-20 Ignorer les commentaires  | US-01        | 1                              | interpreteur       | test_interpreteur           | À faire |
-| EX-21 Commande EXIT             | US-01        | 1                              | main, interpreteur | test_main                   | À faire |
+| EX-18 Lire au clavier (REPL)    | US-01        | 1                              | main               | test_main                   | Terminée |
+| EX-19 Lire un fichier           | US-01        | 1                              | main               | test_main                   | Terminée |
+| EX-20 Ignorer les commentaires  | US-01        | 1                              | interpreteur       | test_interpreteur           | Terminée |
+| EX-21 Commande EXIT             | US-01        | 1                              | main, interpreteur | test_main                   | Terminée |
 
 ## 3. Règles métier
 
